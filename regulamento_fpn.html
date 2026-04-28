@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regulamento das Competições Nacionais – FPN 2026-2027</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,400&display=swap');
+
+  :root {
+    --navy: #0D2B45;
+    --blue: #1A5F8E;
+    --mid-blue: #2980B9;
+    --light-blue: #5DADE2;
+    --pale-blue: #D6EAF8;
+    --pale-blue2: #EBF5FB;
+    --accent: #E8A020;
+    --white: #FFFFFF;
+    --off-white: #F8FAFB;
+    --text: #1C2B38;
+    --text-light: #4A6070;
+    --border: #C5D8E8;
+    --row-alt: #EBF5FB;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: #F0F4F8;
+    line-height: 1.6;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: linear-gradient(145deg, var(--navy) 0%, #0A3D62 40%, var(--blue) 100%);
+    color: white;
+    padding: 60px 80px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(93,173,226,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(232,160,32,0.08) 0%, transparent 50%);
+  }
+  .cover-inner { position: relative; max-width: 900px; }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 4px;
+    padding: 5px 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    color: var(--light-blue);
+  }
+  .cover h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .cover h1 span { color: var(--accent); }
+  .cover-epoch {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--light-blue);
+    margin-bottom: 6px;
+  }
+  .cover-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+  }
+  .cover-divider {
+    width: 60px; height: 4px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin: 28px 0;
+  }
+  .cover-meta {
+    display: flex; gap: 40px; flex-wrap: wrap;
+  }
+  .cover-meta-item { font-size: 13px; color: rgba(255,255,255,0.7); }
+  .cover-meta-item strong { display: block; font-size: 15px; color: white; font-weight: 600; }
+
+  /* ── LAYOUT ── */
+  .page-wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px 60px; }
+
+  /* ── TOC ── */
+  .toc {
+    background: white;
+    border-radius: 12px;
+    padding: 36px 40px;
+    margin: 32px 0;
+    box-shadow: 0 2px 16px rgba(13,43,69,0.07);
+    border-left: 5px solid var(--blue);
+  }
+  .toc-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 20px;
+  }
+  .toc ul { list-style: none; }
+  .toc > ul > li { margin-bottom: 6px; }
+  .toc a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc a:hover { background: var(--pale-blue); color: var(--blue); }
+  .toc a .num {
+    min-width: 26px; height: 26px;
+    background: var(--pale-blue);
+    color: var(--blue);
+    border-radius: 50%;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .toc ul ul { margin-left: 36px; margin-top: 3px; }
+  .toc ul ul a { font-size: 13px; color: var(--text-light); }
+
+  /* ── SECTIONS ── */
+  .section {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 16px rgba(13,43,69,0.06);
+    overflow: hidden;
+  }
+  .section-header {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    padding: 22px 36px;
+    color: white;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-num {
+    width: 40px; height: 40px; min-width: 40px;
+    background: rgba(255,255,255,0.18);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .section-header h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px; font-weight: 700;
+    line-height: 1.2;
+  }
+  .section-body { padding: 32px 36px; }
+
+  /* ── SUBSECTIONS ── */
+  .subsection { margin-bottom: 28px; }
+  .subsection:last-child { margin-bottom: 0; }
+  .sub-header {
+    display: flex; align-items: center; gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--pale-blue);
+    margin-bottom: 18px;
+  }
+  .sub-badge {
+    background: var(--blue);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px; font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .sub-badge.alt { background: var(--mid-blue); }
+  .sub-badge.accent { background: var(--accent); color: var(--navy); }
+  .sub-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--navy);
+  }
+
+  /* ── PROSE ── */
+  p { margin-bottom: 12px; font-size: 14.5px; line-height: 1.65; }
+  p:last-child { margin-bottom: 0; }
+  strong { font-weight: 600; color: var(--navy); }
+
+  /* ── NOTES / CALLOUTS ── */
+  .note {
+    background: var(--pale-blue2);
+    border-left: 4px solid var(--mid-blue);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  .note.warn {
+    background: #FEF9EC;
+    border-left-color: var(--accent);
+  }
+  .note.alert {
+    background: #FEF0F0;
+    border-left-color: #C0392B;
+  }
+  .note-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px; font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    color: var(--blue);
+  }
+  .note.warn .note-label { color: var(--accent); }
+  .note.alert .note-label { color: #C0392B; }
+
+  /* ── INFO GRID ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+  }
+  .info-card {
+    background: var(--pale-blue2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .info-card-label {
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--blue);
+    margin-bottom: 5px;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .info-card-value {
+    font-size: 14px; font-weight: 600;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+
+  /* ── BULLET LISTS ── */
+  ul.bullets, ol.nums {
+    margin: 10px 0 14px 20px;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  ul.bullets li, ol.nums li { margin-bottom: 6px; padding-left: 4px; }
+  ul.bullets li::marker { color: var(--mid-blue); }
+
+  /* ── DATA TABLES ── */
+  .table-wrap { overflow-x: auto; margin: 16px 0; }
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th {
+    background: var(--navy);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 10px 14px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.4;
+  }
+  tr:nth-child(even) td { background: var(--row-alt); }
+  tr:hover td { background: #D6EAF8; }
+  td.bold { font-weight: 600; color: var(--navy); }
+  td.center { text-align: center; }
+  td.highlight { background: var(--pale-blue) !important; font-weight: 600; }
+
+  /* col headers for sub-tables */
+  .sub-table th { background: var(--blue); font-size: 11px; }
+
+  /* ── SESSION PROGRAMME ── */
+  .sessions-grid {
+    display: grid;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sessions-grid.two { grid-template-columns: 1fr 1fr; }
+  .sessions-grid.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .session-block {
+    border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+  }
+  .session-block-header {
+    background: var(--blue);
+    color: white;
+    padding: 8px 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .session-block ul {
+    list-style: none; padding: 10px 14px;
+    font-size: 13px; line-height: 1.55;
+  }
+  .session-block li { padding: 2px 0; border-bottom: 1px solid var(--pale-blue); }
+  .session-block li:last-child { border-bottom: none; }
+  .session-block li.divider {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px; font-weight: 700;
+    color: var(--blue);
+    background: var(--pale-blue);
+    margin: 4px -14px; padding: 4px 14px;
+    letter-spacing: 1px;
+    border-bottom: none;
+  }
+
+  /* ── SCORING TABLE ── */
+  .scoring-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .scoring-col {
+    border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+  }
+  .scoring-col-head {
+    background: var(--navy);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px; font-weight: 800;
+    text-align: center; padding: 8px;
+    letter-spacing: 1px;
+  }
+  .scoring-col table { margin: 0; }
+  .scoring-col td { padding: 5px 10px; font-size: 13px; }
+
+  /* ── CATEGORY TAGS ── */
+  .cat-grid {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin: 14px 0;
+  }
+  .cat-tag {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    display: flex; align-items: center; gap: 10px;
+    min-width: 200px;
+  }
+  .cat-tag-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700; font-size: 13px; color: var(--navy);
+  }
+  .cat-tag-year {
+    background: var(--pale-blue);
+    color: var(--blue);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px; font-weight: 700;
+  }
+
+  /* ── COMPETITION DETAIL CARD ── */
+  .comp-card {
+    border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .comp-card-header {
+    background: linear-gradient(90deg, var(--blue), var(--mid-blue));
+    color: white; padding: 14px 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .comp-letter {
+    width: 36px; height: 36px; min-width: 36px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800; font-size: 15px;
+  }
+  .comp-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px; font-weight: 700;
+  }
+  .comp-card-date {
+    margin-left: auto;
+    font-size: 12px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .comp-card-body { padding: 20px; }
+
+  .detail-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 10px 20px;
+    margin-bottom: 14px;
+    align-items: start;
+  }
+  .detail-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--blue);
+    padding-top: 2px;
+  }
+  .detail-value { font-size: 14.5px; line-height: 1.55; }
+
+  /* ── ANNEXES (TAC TABLES) ── */
+  .tac-table th {
+    background: #0A3D62;
+    font-size: 10px;
+    padding: 7px 8px;
+    white-space: nowrap;
+  }
+  .tac-table td { padding: 5px 8px; font-size: 12px; font-family: 'Courier New', monospace; }
+  .tac-table .group-header th {
+    background: var(--blue);
+    font-size: 10px;
+    text-align: center;
+  }
+  .tac-table .row-label { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; background: var(--pale-blue2) !important; }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    text-align: center;
+    padding: 28px;
+    color: var(--text-light);
+    font-size: 12.5px;
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .cover { padding: 40px 24px 50px; }
+    .cover h1 { font-size: 28px; }
+    .section-body { padding: 22px 20px; }
+    .sessions-grid.four { grid-template-columns: 1fr 1fr; }
+    .sessions-grid.two { grid-template-columns: 1fr; }
+    .detail-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-badge">Federação Portuguesa de Natação · Natação Pura</div>
+    <h1>Regulamento das<br><span>Competições Nacionais</span></h1>
+    <div class="cover-epoch">Época 2026–2027</div>
+    <div class="cover-sub">Ciclo 2025–2028 · Atualizado Abril 2026</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <strong>Presidente</strong>
+        Miguel Maria Horta e Costa Arrobas da Silva
+      </div>
+      <div class="cover-meta-item">
+        <strong>Época</strong>
+        2026 / 2027
+      </div>
+      <div class="cover-meta-item">
+        <strong>Ciclo Olímpico</strong>
+        2025 – 2028
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+<!-- NOTA DO PRESIDENTE -->
+<div class="section" id="nota">
+  <div class="section-header">
+    <div class="section-num">✉</div>
+    <h2>Nota Prévia do Presidente</h2>
+  </div>
+  <div class="section-body">
+    <p>Caros membros da comunidade da natação portuguesa,</p>
+    <p>É com grande satisfação que apresento o <strong>Regulamento das Competições Nacionais de Natação para a época 2026-2027</strong>. Este documento, fruto de um trabalho árduo e colaborativo, visa guiar-nos numa nova era de excelência, transparência e desenvolvimento para a natação portuguesa. Será igualmente o documento base para o ciclo 2025-2028.</p>
+    <p>O nosso objetivo principal é proporcionar aos nossos atletas, treinadores, clubes e associações um quadro regulamentar claro, justo e abrangente, que fomente a paixão pelo desporto, o espírito competitivo e a busca incessante pela superação.</p>
+    <p>O regulamento define as disposições gerais, o quadro competitivo, os requisitos de participação, o processo de inscrição, as categorias etárias, os horários das competições, os prémios, os subsídios e as regras específicas para cada competição.</p>
+    <p>O documento também inclui informações sobre a Taça de Portugal Formação e Rendimento, o programa de competições para cada categoria, e os Campeonatos Nacionais de Clubes das 1.ª, 2.ª e 3.ª Divisões. As competições abrangem várias categorias etárias, desde Infantis até Seniores, e incluem provas de piscina curta e piscina longa.</p>
+    <p>Acreditamos que este regulamento será uma ferramenta fundamental para o desenvolvimento da natação em Portugal. Contamos com a colaboração de todos para que, juntos, possamos construir um futuro ainda mais brilhante para a natação portuguesa.</p>
+    <div class="note">
+      <div class="note-label">Com determinação e confiança</div>
+      <strong>Miguel Maria Horta e Costa Arrobas da Silva</strong><br>
+      Presidente da Federação Portuguesa de Natação
+    </div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc" id="toc">
+  <div class="toc-title">Índice</div>
+  <ul>
+    <li><a href="#sec1"><span class="num">1</span>Disposições Gerais</a></li>
+    <li><a href="#sec2"><span class="num">2</span>Taça de Portugal Formação e Rendimento</a></li>
+    <li><a href="#sec3"><span class="num">3</span>Programa de Competições</a></li>
+    <li><a href="#sec4"><span class="num">4</span>Anexos – Tempos de Admissão (TAC)</a></li>
+  </ul>
+</div>
+
+<!-- ════════════════════════════════
+     SECÇÃO 1 – DISPOSIÇÕES GERAIS
+     ════════════════════════════════ -->
+<div class="section" id="sec1">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <h2>Disposições Gerais</h2>
+  </div>
+  <div class="section-body">
+
+    <!-- 1A – QUADRO COMPETITIVO -->
+    <div class="subsection" id="sec1a">
+      <div class="sub-header">
+        <span class="sub-badge">A</span>
+        <span class="sub-title">Quadro Competitivo — Calendário 2026/2027</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Competição</th>
+              <th>Datas</th>
+              <th>Locais</th>
+              <th>Data Limite de Inscrições</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="bold">Fase de Qualificação — CN Clubes 3.ª Divisão</td>
+              <td>24 out 2026</td>
+              <td>—</td>
+              <td>13 out 2026<br><small>Pré-inscrição: 7 out 2026</small></td>
+            </tr>
+            <tr>
+              <td>Torneios Regionais de Fundo Juvenis<br>Torneio Nadador Completo de Infantis</td>
+              <td>Até 22 nov</td>
+              <td>A definir por AT</td>
+              <td>A definir por AT</td>
+            </tr>
+            <tr>
+              <td class="bold">CN Clubes 3.ª Divisão</td>
+              <td>27 nov 2026</td>
+              <td>—</td>
+              <td>17 nov 2026<br><small>Pré-inscrição: 7 out 2026</small></td>
+            </tr>
+            <tr>
+              <td class="bold">CN Clubes 2.ª Divisão</td>
+              <td>28-29 nov 2026</td>
+              <td>—</td>
+              <td>17 nov 2026<br><small>Pré-inscrição: 7 out 2026</small></td>
+            </tr>
+            <tr>
+              <td>Torneios Zonais de Juvenis</td>
+              <td>4-6 dez 2026</td>
+              <td>A definir por Zona</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td class="bold">CN Juniores e Seniores — Piscina Curta</td>
+              <td>10-13 dez 2026</td>
+              <td>—</td>
+              <td>1 dez 2026</td>
+            </tr>
+            <tr>
+              <td class="bold">CN Clubes 1.ª Divisão</td>
+              <td>19-20 dez 2026</td>
+              <td>—</td>
+              <td>8 dez 2026<br><small>Pré-inscrição: 7 out 2026</small></td>
+            </tr>
+            <tr>
+              <td>Torneios Zonais de Infantis</td>
+              <td>26-28 fev 2027</td>
+              <td>A definir por Zona</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td class="bold">CN Juvenis</td>
+              <td>2-4 abr 2027</td>
+              <td>—</td>
+              <td>23 mar 2027</td>
+            </tr>
+            <tr>
+              <td class="bold">CN Juniores, Sub21 e Absolutos — Open de Portugal / Astralpool</td>
+              <td>8-11 abr 2027</td>
+              <td>—</td>
+              <td>30 mar 2027</td>
+            </tr>
+            <tr>
+              <td>Torneios Regionais de Fundo Infantis<br>Torneio Nadador Completo de Juvenis</td>
+              <td>Até 16 mai</td>
+              <td>A definir por AT</td>
+              <td>A definir por AT</td>
+            </tr>
+            <tr>
+              <td class="bold">CN Infantis</td>
+              <td>23-25 jul 2027</td>
+              <td>—</td>
+              <td>13 jul 2027</td>
+            </tr>
+            <tr>
+              <td class="bold">CN Juvenis, Juniores e Seniores</td>
+              <td>29 jul – 1 ago 2027</td>
+              <td>—</td>
+              <td>20 jul 2027</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 1B – PARTICIPAÇÃO -->
+    <div class="subsection" id="sec1b">
+      <div class="sub-header">
+        <span class="sub-badge">B</span>
+        <span class="sub-title">Participação</span>
+      </div>
+      <p>A participação em provas nacionais é reservada a nadadores filiados em natação pura na <strong>Federação Portuguesa de Natação (FPN)</strong> como individuais ou em representação dos Clubes ou outras entidades filiadas, mediante o pagamento de uma taxa de inscrição.</p>
+      <div class="note warn">
+        <div class="note-label">Exame Médico Obrigatório</div>
+        Só poderão participar nadadores com exame médico válido à data da competição, devidamente inserido e validado no programa <strong>fpnsystem</strong>. Em caso de incumprimento, as inscrições serão rejeitadas e será aplicada uma <strong>multa de 50 €</strong>.
+      </div>
+      <ul class="bullets">
+        <li>Nos Campeonatos Nacionais, cada clube pode apresentar <strong>uma equipa por categoria/grupo de idade e sexo</strong> nas provas de estafetas.</li>
+        <li>Nadadores participantes exclusivamente em estafetas devem constar da lista onomástica geral.</li>
+        <li>Aos <strong>nadadores não nacionais</strong> é permitida a participação em regime de extracompetição — os tempos são oficializados mas não as classificações.</li>
+        <li>Um nadador com <strong>dupla nacionalidade</strong> que já tenha optado por outra «nacionalidade desportiva» (Sport Nationality) participa exclusivamente como «extra-competição», não podendo conquistar títulos nacionais, subir ao pódio ou estabelecer recordes nacionais portugueses.</li>
+        <li>O Open de Portugal, os Torneios Zonais e os Campeonatos Nacionais de Clubes constituem exceção ao artigo anterior.</li>
+      </ul>
+      <div class="note alert">
+        <div class="note-label">Atenção</div>
+        Em caso de inscrição de um nadador como português que se venha a verificar não ter nacionalidade portuguesa, <strong>não serão oficializadas as marcas</strong> e será aplicada uma multa de <strong>50 €</strong>.
+      </div>
+    </div>
+
+    <!-- 1C – INSCRIÇÕES -->
+    <div class="subsection" id="sec1c">
+      <div class="sub-header">
+        <span class="sub-badge">C</span>
+        <span class="sub-title">Inscrições</span>
+      </div>
+
+      <div class="sub-header" style="margin-top:14px;">
+        <span class="sub-badge alt">i</span>
+        <span class="sub-title" style="font-size:14px;">Pagamento</span>
+      </div>
+      <p>As inscrições ficam condicionadas à receção do respetivo pagamento. Pode ser efetuado por:</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-label">Transferência Bancária / Depósito</div>
+          <div class="info-card-value">NIB: 0018.0003.13330170020.88<br>IBAN: PT50.0018.0003.13330170020.88<br>Conta n.º 0003.13330170020 — Banco Santander</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Valor de Inscrição</div>
+          <div class="info-card-value">Individual: <strong>3,50 €</strong><br>Estafeta: <strong>9,00 €</strong></div>
+        </div>
+      </div>
+      <div class="note warn">
+        <div class="note-label">Prazo de Pagamento</div>
+        As inscrições serão <strong>definitivamente anuladas</strong> se o pagamento não for efetuado até à divulgação da lista final de participantes, excetuando inscrições de valor inferior a 5 €. Recomenda-se o envio do comprovativo em simultâneo com as inscrições.
+      </div>
+
+      <div class="sub-header" style="margin-top:18px;">
+        <span class="sub-badge alt">ii</span>
+        <span class="sub-title" style="font-size:14px;">Processo de Inscrição</span>
+      </div>
+      <p>As inscrições são efetuadas através do ficheiro-convite específico para cada competição, disponível na área de documentos do site da FPN e no SwimRankings (<a href="https://www.swimrankings.net/index.php?page=CalendarList&SubPage=CURRENT&nationId=0&Nation=POR">swimrankings.net</a>).</p>
+      <ul class="bullets">
+        <li>Software: <strong>Entry Editor</strong> ou <strong>Team Manager da Splash Software Ltd</strong>; envio por e-mail para <strong>inscricoes@fpnatacao.pt</strong>.</li>
+        <li>Também disponível na plataforma online: <a href="https://www.swimrankings.net/manager/">swimrankings.net/manager</a></li>
+        <li>O ficheiro-convite deve estar identificado com a sigla do clube e da competição (ex.: <em>SiglaDoClubeNomeDaCompeticao.lxf</em>).</li>
+      </ul>
+      <p><strong>Conteúdo obrigatório da inscrição:</strong></p>
+      <ul class="bullets">
+        <li><em>Nadadores:</em> Nome, ano de nascimento, sexo, número de licença, provas e respetivos tempos de inscrição.</li>
+        <li><em>Outros agentes:</em> Nome(s) do(s) Treinador(es) e do(s) Delegado(s) com o(s) respetivo(s) n.º(s) de Licença.</li>
+      </ul>
+
+      <div class="sub-header" style="margin-top:18px;">
+        <span class="sub-badge alt">iii</span>
+        <span class="sub-title" style="font-size:14px;">Tempo de Inscrição</span>
+      </div>
+      <p>Só têm direito a participar os nadadores e equipas de estafeta que tenham obtido os <strong>tempos mínimos de participação (TAC)</strong> estipulados nos Anexos, obtidos em provas oficiais, em Portugal ou no estrangeiro.</p>
+      <ul class="bullets">
+        <li>O TAC é válido quer tenha sido obtido em piscina de 25 m ou 50 m, desde que cumpra o tempo estipulado na tabela Anexo a).</li>
+        <li>Os <strong>nadadores em Regime de Alto Rendimento</strong> em Natação Pura estão dispensados do cumprimento do TAC.</li>
+        <li>É permitida a inscrição de uma estafeta se o <strong>somatório dos tempos individuais</strong> de cada elemento for inferior ao TAC de estafeta.</li>
+        <li>É igualmente permitida a participação em estafetas a clubes que reúnam 4 nadadores elegíveis com TAC individual válido para a prova, com prioridade definida (1.º TAC em prova; 2.º TAC por somatório; 3.º sem TAC mas com 4 elementos com TAC individual). Máximo de 24 estafetas por prova.</li>
+      </ul>
+
+      <div class="sub-header" style="margin-top:18px;">
+        <span class="sub-badge alt">iv</span>
+        <span class="sub-title" style="font-size:14px;">Conversão de Tempos</span>
+      </div>
+      <p>Será considerada a melhor marca de cada nadador. O tempo de inscrição deve indicar a dimensão da piscina. <strong>Não são permitidas conversões de tempos entre tipologias de piscina</strong> para acesso aos Campeonatos. Os tempos obtidos em jardas são convertidos segundo a tabela oficial da NCAA.</p>
+
+      <div class="sub-header" style="margin-top:18px;">
+        <span class="sub-badge alt">v</span>
+        <span class="sub-title" style="font-size:14px;">Datas Limite</span>
+      </div>
+      <p>São aceites inscrições rececionadas até às <strong>24:00 do 3.º dia posterior</strong> ao prazo limite, acompanhadas de comprovativo de pagamento de uma penalização de <strong>50 € por atleta</strong> (máximo 300 €/clube). Após esse prazo, sem justificação prévia, não são aceites inscrições sob qualquer pretexto.</p>
+      <p>A constituição das equipas de estafeta deve ser feita no ficheiro-convite, sendo permitido alterar até <strong>1 hora antes do início da sessão</strong>, no secretariado.</p>
+    </div>
+
+    <!-- 1D – LISTA DE PARTICIPANTES -->
+    <div class="subsection" id="sec1d">
+      <div class="sub-header">
+        <span class="sub-badge">D</span>
+        <span class="sub-title">Lista de Participantes</span>
+      </div>
+      <p>A lista de participantes fica disponível em <a href="http://www.fpnatacao.pt">www.fpnatacao.pt</a> <strong>3 dias antes</strong> do início da competição. Erros ou desistências devem ser comunicados por escrito a <strong>inscricoes@fpnatacao.pt</strong> até <strong>48 horas antes</strong> do início. Após esse prazo, não são permitidas quaisquer alterações.</p>
+      <div class="note alert">
+        <div class="note-label">Multa por Não Comparência</div>
+        A não comparência de um nadador ou estafeta implica o pagamento de <strong>100 €</strong>, exceto se apresentado atestado médico nas 48h seguintes, justificando a impossibilidade de participação na totalidade da sessão/jornada/campeonato.
+      </div>
+      <div class="note">
+        <div class="note-label">Nota — Menores de Idade</div>
+        Nadadores individuais menores de idade devem apresentar um técnico responsável, devidamente habilitado, que os acompanhará na participação competitiva.
+      </div>
+    </div>
+
+    <!-- 1E – CATEGORIAS -->
+    <div class="subsection" id="sec1e">
+      <div class="sub-header">
+        <span class="sub-badge">E</span>
+        <span class="sub-title">Categorias / Escalões Etários — Época 2026/2027</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Categoria / Escalão</th><th>Masculinos (ano nasc.)</th><th>Femininos (ano nasc.)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="bold">Infantis B</td><td class="center">2014</td><td class="center">2014</td></tr>
+            <tr><td class="bold">Infantis A</td><td class="center">2013</td><td class="center">2013</td></tr>
+            <tr><td class="bold">Juvenis B</td><td class="center">2012</td><td class="center">2012</td></tr>
+            <tr><td class="bold">Juvenis A</td><td class="center">2011</td><td class="center">2011</td></tr>
+            <tr><td class="bold">Juniores</td><td class="center">2009–2010</td><td class="center">2009–2010</td></tr>
+            <tr><td class="bold">Seniores</td><td class="center">2008 e mais velhos</td><td class="center">2008 e mais velhas</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <div class="note-label">Sub 21</div>
+        Sempre que existam classificações/prémios para Seniores SUB 21, são considerados os nadadores nascidos em <strong>2006, 2007 e 2008</strong>.
+      </div>
+    </div>
+
+    <!-- 1F – PROGRAMAS E RESULTADOS -->
+    <div class="subsection" id="sec1f">
+      <div class="sub-header">
+        <span class="sub-badge">F</span>
+        <span class="sub-title">Programas e Resultados</span>
+      </div>
+      <p>Disponíveis online para download na área de documentos do site da FPN e em <a href="https://www.swimrankings.net/index.php?page=CalendarList&SubPage=CURRENT&nationId=0&Nation=POR">swimrankings.net</a>.</p>
+    </div>
+
+    <!-- 1G – SISTEMA DE COMPETIÇÕES -->
+    <div class="subsection" id="sec1g">
+      <div class="sub-header">
+        <span class="sub-badge">G</span>
+        <span class="sub-title">Sistema de Competições (Eliminatórias e Finais)</span>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-label">Final Direta</div>
+          <div class="info-card-value">A prova terá final direta (sem eliminatórias) sempre que o número de inscritos for igual ou menor ao número de pistas disponíveis na final.</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Participação Opcional nas Eliminatórias</div>
+          <div class="info-card-value">Os nadadores podem nadar a prova no horário das eliminatórias em regime <em>extra-competição</em>. O clube deve solicitar formalmente após a publicação da start list (inscricoes@fpnatacao.pt), sujeito à existência de pistas livres.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1H – SUBSÍDIOS -->
+    <div class="subsection" id="sec1h">
+      <div class="sub-header">
+        <span class="sub-badge">H</span>
+        <span class="sub-title">Subsídios</span>
+      </div>
+      <p>Os clubes têm direito a subsídio de deslocação e estadia por nadador quando um nadador de nacionalidade portuguesa se classifique nos <strong>três primeiros lugares</strong> em pelo menos uma prova individual nos campeonatos nacionais, sem realizar tempo superior ao Mínimo nas demais provas individuais.</p>
+      <div class="note">
+        <div class="note-label">Campeonatos Nacionais de Clubes</div>
+        A FPN subsidiará <strong>1 treinador e até 5 nadadores</strong> por equipa participante na 1.ª, 2.ª e 3.ª Divisão, desde que tenham participado em pelo menos uma prova do programa, no montante correspondente à distância do local de competição.
+      </div>
+    </div>
+
+    <!-- 1I – HORÁRIOS -->
+    <div class="subsection" id="sec1i">
+      <div class="sub-header">
+        <span class="sub-badge">I</span>
+        <span class="sub-title">Horários das Competições</span>
+      </div>
+      <p>Os horários de cada campeonato poderão sofrer alterações. A FPN informará antecipadamente todas as Associações relativamente aos horários definitivos.</p>
+    </div>
+
+    <!-- 1J – JÚRI -->
+    <div class="subsection" id="sec1j">
+      <div class="sub-header">
+        <span class="sub-badge">J</span>
+        <span class="sub-title">Júri da Competição</span>
+      </div>
+      <p>Protestos e outras situações são avaliados pelo júri, composto por: <strong>Juiz Árbitro da Competição</strong>, <strong>Diretor da Competição</strong> e <strong>1 Membro do Departamento Técnico</strong>.</p>
+    </div>
+
+    <!-- 1K – PRÉMIOS -->
+    <div class="subsection" id="sec1k">
+      <div class="sub-header">
+        <span class="sub-badge">K</span>
+        <span class="sub-title">Prémios</span>
+      </div>
+      <p>Todos os nadadores, com exceção dos nadadores de pódio, podem solicitar o <strong>Certificado Digital</strong>, pessoal e único, da sua participação nas competições nacionais, conforme as taxas de emolumentos em vigor.</p>
+    </div>
+
+    <!-- 1L – MODELO DE ACESSO -->
+    <div class="subsection" id="sec1l">
+      <div class="sub-header">
+        <span class="sub-badge">L</span>
+        <span class="sub-title">Modelo de Acesso aos Campeonatos Nacionais</span>
+      </div>
+      <p>Para cada categoria será definido um mínimo de participação (TAC) — ver Anexo a) — que garante a presença nos campeonatos. Os mínimos são definidos separadamente para piscina curta e piscina longa, <strong>não sendo admitidas conversões de tempos entre tipologias</strong>.</p>
+    </div>
+
+    <!-- 1M – CASOS OMISSOS -->
+    <div class="subsection" id="sec1m">
+      <div class="sub-header">
+        <span class="sub-badge">M</span>
+        <span class="sub-title">Casos Omissos</span>
+      </div>
+      <p>Serão julgados pela FPN.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     SECÇÃO 2 – TAÇA DE PORTUGAL
+     ════════════════════════════════ -->
+<div class="section" id="sec2">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <h2>Taça de Portugal — Formação e Rendimento</h2>
+  </div>
+  <div class="section-body">
+    <p>Esta competição visa premiar os clubes que apresentem <strong>maior consistência de resultados</strong> nas principais competições nacionais, sendo disputada em dois níveis: <strong>Formação</strong> e <strong>Rendimento</strong>.</p>
+
+    <!-- 2A – FORMAÇÃO -->
+    <div class="subsection" id="sec2a">
+      <div class="sub-header">
+        <span class="sub-badge accent">A</span>
+        <span class="sub-title">Taça de Portugal da Formação</span>
+      </div>
+
+      <p><strong>Competições classificativas:</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Grupo</th><th>Competições</th></tr></thead>
+          <tbody>
+            <tr><td class="bold center">A</td><td>Torneios de Meio Fundo e Fundo · Torneios Nadador Completo</td></tr>
+            <tr><td class="bold center">B</td><td>CN Infantis – Verão · CN Juvenis – Inverno · CN Juvenis – Verão</td></tr>
+            <tr><td class="bold center">C</td><td>Torneios Zonais de Infantis · Torneios Zonais de Juvenis</td></tr>
+            <tr><td class="bold center">D</td><td>Outros (Recordes Nacionais, Presença em Seleção Nacional)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin-top:14px;"><strong>Sistema de pontuação:</strong></p>
+      <div class="scoring-grid">
+        <div class="scoring-col">
+          <div class="scoring-col-head">Grupo A</div>
+          <table><tbody>
+            <tr><td>1.º</td><td class="bold">30</td></tr><tr><td>2.º</td><td class="bold">27</td></tr><tr><td>3.º</td><td class="bold">24</td></tr>
+            <tr><td>4.º</td><td>21</td></tr><tr><td>5.º</td><td>18</td></tr><tr><td>6.º</td><td>15</td></tr>
+            <tr><td>7.º</td><td>12</td></tr><tr><td>8.º</td><td>9</td></tr><tr><td>9.º</td><td>6</td></tr><tr><td>10.º</td><td>3</td></tr>
+          </tbody></table>
+        </div>
+        <div class="scoring-col">
+          <div class="scoring-col-head">Grupo B</div>
+          <table><tbody>
+            <tr><td>1.º</td><td class="bold">20</td></tr><tr><td>2.º</td><td class="bold">18</td></tr><tr><td>3.º</td><td class="bold">16</td></tr>
+            <tr><td>4.º</td><td>14</td></tr><tr><td>5.º</td><td>12</td></tr><tr><td>6.º</td><td>10</td></tr>
+            <tr><td>7.º</td><td>8</td></tr><tr><td>8.º</td><td>6</td></tr><tr><td>9.º</td><td>4</td></tr><tr><td>10.º</td><td>2</td></tr>
+          </tbody></table>
+        </div>
+        <div class="scoring-col">
+          <div class="scoring-col-head">Grupo C</div>
+          <table><tbody>
+            <tr><td>1.º</td><td class="bold">10</td></tr><tr><td>2.º</td><td class="bold">9</td></tr><tr><td>3.º</td><td class="bold">8</td></tr>
+            <tr><td>4.º</td><td>7</td></tr><tr><td>5.º</td><td>6</td></tr><tr><td>6.º</td><td>5</td></tr>
+            <tr><td>7.º</td><td>4</td></tr><tr><td>8.º</td><td>3</td></tr><tr><td>9.º</td><td>2</td></tr><tr><td>10.º</td><td>1</td></tr>
+          </tbody></table>
+        </div>
+        <div class="scoring-col">
+          <div class="scoring-col-head">Grupo D</div>
+          <table><tbody>
+            <tr><td>R.N. Categoria Individual</td><td class="bold">30</td></tr>
+            <tr><td>R.N. Categoria Estafeta</td><td class="bold">30</td></tr>
+            <tr><td>Presença Seleção Nac.</td><td class="bold">30</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div class="info-grid" style="margin-top:14px;">
+        <div class="info-card">
+          <div class="info-card-label">Prémios</div>
+          <div class="info-card-value">8 primeiros lugares. Entrega no <strong>CN Juvenis da época seguinte</strong>.</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Classificação Final</div>
+          <div class="info-card-value">Anunciada até <strong>30 de setembro</strong>, contemplando resultados internacionais.</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Nota</div>
+          <div class="info-card-value">Apenas 1 recorde nacional por marca. Nadador em representação nacional recebe pontuação máxima (1.º lugar) por cada prova nadada.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2B – RENDIMENTO -->
+    <div class="subsection" id="sec2b">
+      <div class="sub-header">
+        <span class="sub-badge accent">B</span>
+        <span class="sub-title">Taça de Portugal de Rendimento</span>
+      </div>
+
+      <p><strong>Competições classificativas:</strong></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Grupo</th><th>Competições</th></tr></thead>
+          <tbody>
+            <tr><td class="bold center">A</td><td>CN JUN, Sub21 e ABS – Open de Portugal / Astralpool · CN JUV, JUN e SEN</td></tr>
+            <tr><td class="bold center">B</td><td>CN Juniores e Seniores — Piscina Curta</td></tr>
+            <tr><td class="bold center">C</td><td>Outros (Recordes Nacionais, Presença em Seleção)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin-top:14px;"><strong>Sistema de pontuação:</strong></p>
+      <div class="scoring-grid">
+        <div class="scoring-col">
+          <div class="scoring-col-head">Grupo A</div>
+          <table><tbody>
+            <tr><td>1.º</td><td class="bold">20</td></tr><tr><td>2.º</td><td class="bold">18</td></tr><tr><td>3.º</td><td class="bold">16</td></tr>
+            <tr><td>4.º</td><td>14</td></tr><tr><td>5.º</td><td>12</td></tr><tr><td>6.º</td><td>10</td></tr>
+            <tr><td>7.º</td><td>8</td></tr><tr><td>8.º</td><td>6</td></tr><tr><td>9.º</td><td>4</td></tr><tr><td>10.º</td><td>2</td></tr>
+          </tbody></table>
+        </div>
+        <div class="scoring-col">
+          <div class="scoring-col-head">Grupo B</div>
+          <table><tbody>
+            <tr><td>1.º</td><td class="bold">10</td></tr><tr><td>2.º</td><td class="bold">9</td></tr><tr><td>3.º</td><td class="bold">8</td></tr>
+            <tr><td>4.º</td><td>7</td></tr><tr><td>5.º</td><td>6</td></tr><tr><td>6.º</td><td>5</td></tr>
+            <tr><td>7.º</td><td>4</td></tr><tr><td>8.º</td><td>3</td></tr><tr><td>9.º</td><td>2</td></tr><tr><td>10.º</td><td>1</td></tr>
+          </tbody></table>
+        </div>
+        <div class="scoring-col">
+          <div class="scoring-col-head">Grupo C</div>
+          <table><tbody>
+            <tr><td>R.N. Júnior Individual</td><td class="bold">30</td></tr>
+            <tr><td>R.N. Júnior Estafeta</td><td class="bold">30</td></tr>
+            <tr><td>Presença Seleção Júnior</td><td class="bold">30</td></tr>
+            <tr><td>R.N. Absoluto Individual</td><td class="bold">40</td></tr>
+            <tr><td>R.N. Absoluto Estafeta</td><td class="bold">40</td></tr>
+            <tr><td>R.N. Sénior</td><td class="bold">40</td></tr>
+            <tr><td>Presença Seleção Sénior/Absoluta</td><td class="bold">40</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div class="info-grid" style="margin-top:14px;">
+        <div class="info-card">
+          <div class="info-card-label">Prémios</div>
+          <div class="info-card-value">8 primeiros lugares. Entrega no <strong>CN Juniores e Seniores de Piscina Curta da época seguinte</strong>.</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">Classificação Final</div>
+          <div class="info-card-value">Anunciada até <strong>30 de setembro</strong>, contemplando resultados internacionais.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════
+     SECÇÃO 3 – PROGRAMA DE COMPETIÇÕES
+     ════════════════════════════════ -->
+<div class="section" id="sec3">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <h2>Programa de Competições</h2>
+  </div>
+  <div class="section-body">
+    <p>O programa de competições regulamenta de forma específica cada uma das competições de âmbito nacional a ter lugar na época de 2026/2027.</p>
+
+    <!-- 3A – FASE DE QUALIFICAÇÃO 3ª DIV -->
+    <div class="comp-card" id="sec3a">
+      <div class="comp-card-header">
+        <div class="comp-letter">A</div>
+        <div class="comp-card-title">Fase de Qualificação — CN de Clubes da 3.ª Divisão</div>
+        <div class="comp-card-date">24 out 2026</div>
+      </div>
+      <div class="comp-card-body">
+        <div class="note"><div class="note-label">Introdução</div>A competição realizar-se-á em simultâneo no continente e nas ilhas. Na ANARA, as sessões começam uma hora mais cedo para cumprir a simultaneidade.</div>
+
+        <div class="detail-row">
+          <div class="detail-label">Participação</div>
+          <div class="detail-value">Pré-inscrição obrigatória para todos os clubes não apurados automaticamente, até <strong>7 de outubro de 2026</strong>.</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Inscrições</div>
+          <div class="detail-value">Enviar para <strong>inscricoes@fpnatacao.pt</strong> até <strong>13 out 2026</strong>. Máximo de <strong>12 nadadores</strong> por equipa. Tempos válidos: 1 out 2025 – 13 out 2026.</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Admissão</div>
+          <div class="detail-value">Nadadores filiados até 13 out 2026. Estrangeiros: 2 provas em Portugal até essa data.</div>
+        </div>
+
+        <div class="sessions-grid two" style="margin-top:14px;">
+          <div class="session-block">
+            <div class="session-block-header">1.ª Sessão — 10h00</div>
+            <ul>
+              <li>800m Livres Femininos</li><li>100m Mariposa Masculinos</li><li>200m Mariposa Femininos</li>
+              <li>100m Bruços Masculinos</li><li>200m Bruços Femininos</li><li>50m Livres Masculinos</li>
+              <li>100m Livres Femininos</li><li>100m Costas Masculinos</li><li>200m Costas Femininos</li>
+              <li>400m Livres Masculinos</li><li>200m Estilos Femininos</li>
+              <li class="divider">INTERVALO — 10 min</li>
+              <li>4×100m Livres Masculinos</li><li>4×100m Estilos Femininos</li>
+            </ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">2.ª Sessão — 17h00</div>
+            <ul>
+              <li>800m Livres Masculinos</li><li>100m Mariposa Femininos</li><li>200m Mariposa Masculinos</li>
+              <li>100m Bruços Femininos</li><li>200m Bruços Masculinos</li><li>50m Livres Femininos</li>
+              <li>100m Livres Masculinos</li><li>100m Costas Femininos</li><li>200m Costas Masculinos</li>
+              <li>400m Livres Femininos</li><li>200m Estilos Masculinos</li>
+              <li class="divider">INTERVALO — 10 min</li>
+              <li>4×100m Livres Femininos</li><li>4×100m Estilos Masculinos</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="detail-row" style="margin-top:14px;">
+          <div class="detail-label">Regras Específicas</div>
+          <div class="detail-value">
+            <ul class="bullets">
+              <li>Cada clube: 1 nadador + 1 equipa de estafeta por prova.</li>
+              <li>Infantis, Juvenis, Juniores e Seniores: máximo de <strong>3 provas individuais + estafetas</strong>.</li>
+              <li>Um clube é eliminado se deixar de ter representação numa prova.</li>
+              <li>Substituições: máximo de 2 por sessão, comunicadas por escrito até 1h antes.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Classificação e Apuramento</div>
+          <div class="detail-value">
+            Pontuação: 1.º lugar = N.º clubes + 1 pts; 2.º = N.º clubes − 1 pts; e assim sucessivamente. Desempate: 1) mais 1.ºs lugares; 2) mais 2.ºs/3.ºs; 3) tempo mais pontuado (tabela WA).<br>
+            <strong>Apuramento:</strong> Os 4 primeiros clubes masculinos e femininos classificam-se para a 3.ª Divisão.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3B – TORNEIOS REGIONAIS DE FUNDO -->
+    <div class="comp-card" id="sec3b">
+      <div class="comp-card-header">
+        <div class="comp-letter">B</div>
+        <div class="comp-card-title">Torneios Regionais de Fundo de Infantis e Juvenis</div>
+        <div class="comp-card-date">Até 22 nov (Juv) · Até 16 mai (Inf)</div>
+      </div>
+      <div class="comp-card-body">
+        <div class="detail-row">
+          <div class="detail-label">Organização</div>
+          <div class="detail-value">Pelas Associações Territoriais (AT), em piscina de <strong>25 metros</strong>. Pode ser realizado em 1 ou 2 jornadas.</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Participação</div>
+          <div class="detail-value">Nadadores <strong>Infantis A e B</strong> e <strong>Juvenis A e B</strong> (masculinos e femininos). Cada AT pode definir critérios de acesso (ex.: TAC).</div>
+        </div>
+
+        <div class="sessions-grid two" style="margin-top:10px;">
+          <div class="session-block">
+            <div class="session-block-header">1.ª Sessão</div>
+            <ul>
+              <li>400m Estilos Femininos (INF A e B)</li>
+              <li>400m Estilos Femininos (JUV A e B)</li>
+              <li>1500m Livres Masculinos (INF A e B)</li>
+              <li>1500m Livres Masculinos (JUV A e B)</li>
+            </ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">2.ª Sessão</div>
+            <ul>
+              <li>400m Estilos Masculinos (INF A e B)</li>
+              <li>400m Estilos Masculinos (JUV A e B)</li>
+              <li>800m Livres Femininos (INF A e B)</li>
+              <li>800m Livres Femininos (JUV A e B)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="detail-row" style="margin-top:14px;">
+          <div class="detail-label">Classificação</div>
+          <div class="detail-value">
+            <strong>Individual:</strong> por escalão e sexo, somatório de pontos WA (800L/1500L + 400E) → ranking nacional.<br>
+            <strong>Coletiva:</strong> 3 melhores nadadores por clube, por escalão e sexo (mínimo 3 nadadores) → ranking nacional de clubes.
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Prémios</div>
+          <div class="detail-value">
+            Individuais: Top 3 recebe prémio; Top 10 recebe diploma.<br>
+            Coletivos: Top 3 clubes (INF e JUV) recebe prémio; Top 10 recebe diploma.<br>
+            <em>Entrega:</em> Infantis no CN Infantis · Juvenis no CN Juvenis.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3C – TORNEIO NADADOR COMPLETO -->
+    <div class="comp-card" id="sec3c">
+      <div class="comp-card-header">
+        <div class="comp-letter">C</div>
+        <div class="comp-card-title">Torneios do Nadador Completo de Infantis e Juvenis</div>
+        <div class="comp-card-date">Até 22 nov (Inf) · Até 16 mai (Juv)</div>
+      </div>
+      <div class="comp-card-body">
+        <div class="detail-row">
+          <div class="detail-label">Organização</div>
+          <div class="detail-value">Pelas ATs, em piscinas de 25m. Pode integrar outra competição já existente.</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Provas obrigatórias</div>
+          <div class="detail-value">200m Estilos · 100m Mariposa · 100m Costas · 100m Bruços · 100m Livres</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Classificação</div>
+          <div class="detail-value">
+            <strong>Individual:</strong> somatório WA (200E + 100M + 100C + 100B + 100L) → ranking nacional.<br>
+            <strong>Coletiva:</strong> 3 primeiros por clube, por categoria e género.
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Prémios</div>
+          <div class="detail-value">Top 3 prémio · Top 10 diploma (individuais e coletivos). Entrega nos CN Infantis / CN Juvenis, Juniores e Seniores.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D – CN CLUBES 3ª DIV -->
+    <div class="comp-card" id="sec3d">
+      <div class="comp-card-header">
+        <div class="comp-letter">D</div>
+        <div class="comp-card-title">Campeonato Nacional de Clubes da 3.ª Divisão</div>
+        <div class="comp-card-date">27 nov 2026</div>
+      </div>
+      <div class="comp-card-body">
+        <div class="detail-row">
+          <div class="detail-label">Participação</div>
+          <div class="detail-value">
+            <strong>32 clubes apurados</strong>. Têm vaga garantida (com pré-inscrição):<br>
+            • 21.º ao 24.º lugar da 2.ª Divisão (2025/2026)<br>
+            • 5.º ao 28.º lugar da 3.ª Divisão (2025/2026)<br>
+            • 1.º ao 4.º lugar da Fase de Qualificação 3.ª Divisão (2026/2027)
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Inscrições</div>
+          <div class="detail-value"><strong>Pré-inscrição obrigatória até 7 out 2026.</strong> Inscrições até 17 nov 2026. Máximo 12 nadadores. Multa de 500 € para clubes que não concretizem a inscrição ou não participem. Tempos válidos: 1 out 2025 – 17 nov 2026.</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Admissão</div>
+          <div class="detail-value">Filiados até 17 nov 2026. Estrangeiros: 2 provas em Portugal até essa data.</div>
+        </div>
+
+        <div class="sessions-grid two" style="margin-top:10px;">
+          <div class="session-block">
+            <div class="session-block-header">1.ª Sessão — 9h00</div>
+            <ul>
+              <li>800m L Fem · 100m M Mas · 200m M Fem</li>
+              <li>100m B Mas · 200m B Fem · 50m L Mas</li>
+              <li>100m L Fem · 100m C Mas · 200m C Fem</li>
+              <li>400m L Mas · 200m E Fem</li>
+              <li class="divider">INTERVALO — 10 min</li>
+              <li>4×100m L Mas · 4×100m E Fem</li>
+            </ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">2.ª Sessão — 16h00</div>
+            <ul>
+              <li>800m L Mas · 100m M Fem · 200m M Mas</li>
+              <li>100m B Fem · 200m B Mas · 50m L Fem</li>
+              <li>100m L Mas · 100m C Fem · 200m C Mas</li>
+              <li>400m L Fem · 200m E Mas</li>
+              <li class="divider">INTERVALO — 10 min</li>
+              <li>4×100m L Fem · 4×100m E Mas</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="detail-row" style="margin-top:14px;">
+          <div class="detail-label">Promoção / Despromoção</div>
+          <div class="detail-value">
+            <strong>Promoção:</strong> 1.º ao 4.º lugar → 2.ª Divisão Nacional.<br>
+            <strong>Despromoção:</strong> 4 últimos → Fase de Qualificação no ano seguinte.<br>
+            <strong>Não comparência:</strong> desce para Fase de Qualificação.
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Prémios</div>
+          <div class="detail-value">Vencedores (M e F): Taça FPN + medalhas até 12 nadadores. Restantes clubes: troféus.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3E – CN CLUBES 2ª DIV -->
+    <div class="comp-card" id="sec3e">
+      <div class="comp-card-header">
+        <div class="comp-letter">E</div>
+        <div class="comp-card-title">Campeonato Nacional de Clubes da 2.ª Divisão</div>
+        <div class="comp-card-date">28-29 nov 2026</div>
+      </div>
+      <div class="comp-card-body">
+        <div class="detail-row">
+          <div class="detail-label">Participação</div>
+          <div class="detail-value">
+            <strong>24 clubes apurados</strong>. Garantem participação (com pré-inscrição):<br>
+            • 14.º ao 16.º lugar da 1.ª Divisão (2025/2026)<br>
+            • 4.º ao 20.º lugar da 2.ª Divisão (2025/2026)<br>
+            • 1.º ao 4.º lugar da 3.ª Divisão (2025/2026)
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Inscrições</div>
+          <div class="detail-value">Pré-inscrição obrigatória até <strong>7 out 2026</strong>. Inscrições até <strong>17 nov 2026</strong>. Máximo 12 nadadores. Multa de <strong>500 €</strong> se não participar. Tempos válidos: 1 out 2025 – 17 nov 2026.</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Regra Específica</div>
+          <div class="detail-value"><strong>Infantis não podem usar fatos de competição.</strong></div>
+        </div>
+
+        <div class="sessions-grid four" style="margin-top:10px;">
+          <div class="session-block">
+            <div class="session-block-header">28 Nov — 1.ª Sess. 9h30</div>
+            <ul>
+              <li>400m L Fem/Mas</li><li>50m M Fem/Mas</li><li>100m C Fem/Mas</li>
+              <li>200m E Fem/Mas</li><li class="divider">INTERVALO</li>
+              <li>4×100m L Fem/Mas</li>
+            </ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">28 Nov — 2.ª Sess. 16h30</div>
+            <ul>
+              <li>200m M Fem/Mas</li><li>100m B Fem/Mas</li><li>200m L Fem/Mas</li>
+              <li class="divider">INTERVALO</li><li>4×100m E Fem/Mas</li>
+            </ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">29 Nov — 3.ª Sess. 9h30</div>
+            <ul>
+              <li>800m L Fem</li><li>1500m L Mas</li><li>50m L Fem/Mas</li>
+              <li>200m B Fem/Mas</li><li>50m C Fem/Mas</li><li>100m M Fem/Mas</li>
+            </ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">29 Nov — 4.ª Sess. 16h30</div>
+            <ul>
+              <li>400m E Fem/Mas</li><li>100m L Fem/Mas</li><li>200m C Fem/Mas</li>
+              <li>50m B Fem/Mas</li><li class="divider">INTERVALO</li>
+              <li>4×200m L Fem/Mas</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="detail-row" style="margin-top:14px;">
+          <div class="detail-label">Promoção / Despromoção</div>
+          <div class="detail-value">
+            <strong>Promoção:</strong> 1.º ao 3.º lugar → 1.ª Divisão Nacional.<br>
+            <strong>Despromoção:</strong> 4 últimos → 3.ª Divisão. Não comparência → Fase de Qualificação.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3F – TORNEIO ZONAL JUVENIS -->
+    <div class="comp-card" id="sec3f">
+      <div class="comp-card-header">
+        <div class="comp-letter">F</div>
+        <div class="comp-card-title">Torneio Zonal de Juvenis</div>
+        <div class="comp-card-date">4-6 dez 2026</div>
+      </div>
+      <div class="comp-card-body">
+        <div class="detail-row">
+          <div class="detail-label">Organização</div>
+          <div class="detail-value">2 Associações Territoriais acolhem as restantes, divididas em 2 zonas:<br>
+            <strong>Norte:</strong> ANCNP, ANC, ANMIN, ANNP, ARNN<br>
+            <strong>Sul:</strong> ANALG, ANARA, ANDL, ANDS, ANIC, ANL, ANM, ANALEN</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Participação</div>
+          <div class="detail-value">Juvenis com TAC (1 out 2025 – 22 nov 2026). Cada nadador: até <strong>5 provas individuais + estafetas</strong> ao longo das 3 jornadas/5 sessões.</div>
+        </div>
+
+        <div class="sessions-grid" style="grid-template-columns: repeat(5,1fr); margin-top:10px;">
+          <div class="session-block">
+            <div class="session-block-header">4 Dez 16h</div>
+            <ul><li>50m L Fem/Mas</li><li>400m E Fem/Mas</li><li>100m C Fem/Mas</li><li>50m B Fem/Mas</li><li class="divider">Medalhas</li><li>4×200m L Fem/Mas</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">5 Dez 9h</div>
+            <ul><li>4×50m E Misto</li><li>800m L Fem</li><li>400m L Mas</li><li class="divider">Medalhas</li><li>200m B Fem</li><li>200m C Mas</li><li>200m E Fem</li><li>50m M Mas</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">5 Dez 16h</div>
+            <ul><li>200m L Mas</li><li>100m L Fem</li><li>100m B Mas</li><li class="divider">Medalhas</li><li>200m M Fem</li><li>100m M Mas</li><li>50m C Mas</li><li>4×100m E Fem · 4×100m L Mas</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">6 Dez 9h</div>
+            <ul><li>4×50m L Misto</li><li>1500m L Mas</li><li>400m L Fem</li><li class="divider">Medalhas</li><li>200m B Mas</li><li>200m C Fem</li><li>200m E Mas</li><li>50m M Fem</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">6 Dez 16h</div>
+            <ul><li>200m L Fem</li><li>100m L Mas</li><li>100m B Fem</li><li class="divider">Medalhas</li><li>200m M Mas</li><li>100m M Fem</li><li>50m C Fem</li><li>4×100m E Mas · 4×100m L Fem</li></ul>
+          </div>
+        </div>
+
+        <div class="detail-row" style="margin-top:14px;">
+          <div class="detail-label">Exceções TAC</div>
+          <div class="detail-value">
+            <ul class="bullets">
+              <li>Juvenil com TAC em 200m de uma técnica pode participar no 100m da mesma técnica (participação no 200m obrigatória).</li>
+              <li>Participação em 50m M, 50m C, 50m B exige TAC no 100m da mesma técnica (obrigatório).</li>
+              <li>Participação em 100m E exige TAC em 200m E (obrigatório).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Prémios</div>
+          <div class="detail-value">Top 3 por prova, grupo de idade (Juv A e B) e sexo. Top 3 no somatório WA de 5 provas individuais, por grupo de idade e sexo.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3G – CN JUNIORES E SENIORES PC -->
+    <div class="comp-card" id="sec3g">
+      <div class="comp-card-header">
+        <div class="comp-letter">G</div>
+        <div class="comp-card-title">CN Juniores e Seniores — Piscina Curta</div>
+        <div class="comp-card-date">10-13 dez 2026</div>
+      </div>
+      <div class="comp-card-body">
+        <div class="detail-row">
+          <div class="detail-label">Participação</div>
+          <div class="detail-value">Juniores e Seniores com TAC entre <strong>1 out 2025 – 1 dez 2026</strong>. Inscrição em número livre de provas (desde que com TAC).</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Inscrições</div>
+          <div class="detail-value">Até <strong>1 dez 2026</strong> para inscricoes@fpnatacao.pt.</div>
+        </div>
+        <div class="note warn">
+          <div class="note-label">Não comparência à final</div>
+          Não comunicar até 30 min após a última série das eliminatórias implica <strong>penalização de 100 €</strong> ao clube.
+        </div>
+
+        <p style="margin-top:12px;"><strong>Programa resumido (eliminatórias manhã / finais tarde):</strong></p>
+        <div class="sessions-grid four" style="margin-top:8px;">
+          <div class="session-block">
+            <div class="session-block-header">10 Dez</div>
+            <ul><li>4×50m E Misto · 400m L Mas</li><li>50m B Fem/Mas · 200m M Fem/Mas</li><li>50m L Fem/Mas · 200m C Fem/Mas · 800m L Fem</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">11 Dez</div>
+            <ul><li>1500m L Mas · 200m L Fem</li><li>100m L/B Fem/Mas · 50m M Fem/Mas</li><li>400m E Fem · 100m E Mas</li><li>4×50m L Fem/Mas</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">12 Dez</div>
+            <ul><li>4×50m L Misto · 1500m L Fem</li><li>200m L/B Mas/Fem · 100m C Fem/Mas</li><li>400m E Mas · 100m E Fem</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">13 Dez</div>
+            <ul><li>400m L Fem · 100m M Mas/Fem</li><li>50m C Mas/Fem · 200m E Mas/Fem</li><li>800m L Mas · 4×50m E Fem/Mas</li></ul>
+          </div>
+        </div>
+
+        <div class="detail-row" style="margin-top:14px;">
+          <div class="detail-label">Regras Específicas</div>
+          <div class="detail-value">
+            <ul class="bullets">
+              <li>Uma final por categoria (Júnior e Sénior), exceto para 400m E, 400m/800m/1500m L (sistema de séries).</li>
+              <li>Acesso à final: 8 melhores das eliminatórias; 9.º e 10.º são suplentes.</li>
+              <li>Ordem das finais: 1.ª Final Júnior · 2.ª Final Sénior.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Prémios</div>
+          <div class="detail-value">Top 3 por prova, nas categorias Júnior e Sénior. Na final Sénior, também premiados os 3 primeiros com idade inferior a 21 anos (nascidos em 2006–2008).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3H – CN CLUBES 1ª DIV -->
+    <div class="comp-card" id="sec3h">
+      <div class="comp-card-header">
+        <div class="comp-letter">H</div>
+        <div class="comp-card-title">Campeonato Nacional de Clubes da 1.ª Divisão</div>
+        <div class="comp-card-date">19-20 dez 2026</div>
+      </div>
+      <div class="comp-card-body">
+        <div class="detail-row">
+          <div class="detail-label">Participação</div>
+          <div class="detail-value">
+            <strong>16 clubes apurados</strong>:<br>
+            • 1.º ao 13.º lugar CN Clubes 1.ª Divisão (2025/2026)<br>
+            • 1.º ao 3.º lugar CN Clubes 2.ª Divisão (2025/2026)<br>
+            Condição: pré-inscrição até <strong>7 out 2026</strong>.
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Inscrições</div>
+          <div class="detail-value">Pré-inscrição obrigatória até 7 out 2026. Inscrições até <strong>8 dez 2026</strong>. Máximo 12 nadadores. Multa de <strong>500 €</strong> por não participação sem motivo excepcional. Tempos válidos: 1 out 2025 – 8 dez 2026.</div>
+        </div>
+
+        <div class="sessions-grid four" style="margin-top:10px;">
+          <div class="session-block">
+            <div class="session-block-header">19 Dez — 1.ª Sess. 9h30</div>
+            <ul><li>400m L Fem/Mas</li><li>50m M Fem/Mas</li><li>100m C Fem/Mas</li><li>200m E Fem/Mas</li><li class="divider">INTERVALO</li><li>4×100m L Fem/Mas</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">19 Dez — 2.ª Sess. 17h00</div>
+            <ul><li>200m M Fem/Mas</li><li>100m B Fem/Mas</li><li>200m L Fem/Mas</li><li class="divider">INTERVALO</li><li>4×100m E Fem/Mas</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">20 Dez — 3.ª Sess. 9h30</div>
+            <ul><li>800m L Fem</li><li>1500m L Mas</li><li>50m L Fem/Mas</li><li>200m B Fem/Mas</li><li>50m C Fem/Mas</li><li>100m M Fem/Mas</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">20 Dez — 4.ª Sess. 16h30</div>
+            <ul><li>400m E Fem/Mas</li><li>100m L Fem/Mas</li><li>200m C Fem/Mas</li><li>50m B Fem/Mas</li><li class="divider">INTERVALO</li><li>4×200m L Fem/Mas</li></ul>
+          </div>
+        </div>
+
+        <div class="detail-row" style="margin-top:14px;">
+          <div class="detail-label">Transição de Divisões</div>
+          <div class="detail-value">14.º, 15.º e 16.º lugares → 2.ª Divisão na época seguinte. Não comparência → desce para Fase de Qualificação.</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Atribuição de Pistas</div>
+          <div class="detail-value">Para a sessão seguinte: 2.ª série, pista 4 → 1.º classificado; pista 5 → 2.º; … 1.ª série, pista 8 → 16.º classificado.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3I – TORNEIOS ZONAIS INFANTIS -->
+    <div class="comp-card" id="sec3i">
+      <div class="comp-card-header">
+        <div class="comp-letter">I</div>
+        <div class="comp-card-title">Torneios Zonais de Infantis</div>
+        <div class="comp-card-date">26-28 fev 2027</div>
+      </div>
+      <div class="comp-card-body">
+        <div class="detail-row">
+          <div class="detail-label">Zonas</div>
+          <div class="detail-value"><strong>Norte:</strong> ANCNP, ANC, ANMIN, ANNP, ARNN<br><strong>Sul:</strong> ANALG, ANARA, ANDL, ANDS, ANIC, ANL, ANM, ANALEN</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Participação</div>
+          <div class="detail-value">Infantis com TAC (1 jan 2026 – 16 fev 2027). Até <strong>5 provas individuais + estafetas</strong> nas 3 jornadas/5 sessões.</div>
+        </div>
+
+        <div class="sessions-grid" style="grid-template-columns: repeat(5,1fr); margin-top:10px;">
+          <div class="session-block">
+            <div class="session-block-header">26 Fev 16h</div>
+            <ul><li>400m E Fem/Mas</li><li>100m C Fem/Mas</li><li>50m L Fem/Mas</li><li class="divider">Medalhas</li><li>4×200m L Fem/Mas</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">27 Fev 9h</div>
+            <ul><li>800m L Fem · 400m L Mas</li><li>200m B Fem</li><li class="divider">Medalhas</li><li>200m C Mas · 200m E Fem</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">27 Fev 16h</div>
+            <ul><li>200m L Mas · 100m L Fem</li><li>100m B Mas</li><li class="divider">Medalhas</li><li>200m M Fem · 100m M Mas</li><li>4×100m E Fem · 4×100m L Mas</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">28 Fev 9h</div>
+            <ul><li>1500m L Mas · 400m L Fem</li><li>200m B Mas</li><li class="divider">Medalhas</li><li>200m C Fem · 200m E Mas</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">28 Fev 16h</div>
+            <ul><li>200m L Fem · 100m L Mas</li><li>100m B Fem</li><li class="divider">Medalhas</li><li>200m M Mas · 100m M Fem</li><li>4×100m E Mas · 4×100m L Fem</li></ul>
+          </div>
+        </div>
+
+        <div class="detail-row" style="margin-top:14px;">
+          <div class="detail-label">Exceções</div>
+          <div class="detail-value">Infantil com TAC em 200m de uma técnica pode nadar o 100m da mesma técnica (participação 200m obrigatória). Pode participar nos 50m L desde que tenha TAC e participe no 100m L.</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Prémios</div>
+          <div class="detail-value">Top 3 por prova, grupo de idade e sexo. Top 3 no somatório WA de 5 provas individuais.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3J – CN JUVENIS -->
+    <div class="comp-card" id="sec3j">
+      <div class="comp-card-header">
+        <div class="comp-letter">J</div>
+        <div class="comp-card-title">Campeonato Nacional de Juvenis</div>
+        <div class="comp-card-date">2-4 abr 2027</div>
+      </div>
+      <div class="comp-card-body">
+        <div class="detail-row">
+          <div class="detail-label">Participação</div>
+          <div class="detail-value">Juvenis A e B (M e F) com TAC entre <strong>1 jan 2026 – 23 mar 2027</strong>. Até <strong>5 provas individuais + estafetas</strong>.</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Inscrições</div>
+          <div class="detail-value">Até <strong>23 mar 2027</strong> para inscricoes@fpnatacao.pt.</div>
+        </div>
+
+        <div class="sessions-grid" style="grid-template-columns: repeat(5,1fr); margin-top:10px;">
+          <div class="session-block">
+            <div class="session-block-header">2 Abr 16h</div>
+            <ul><li>400m E Fem/Mas</li><li>50m B Fem/Mas</li><li>100m C Fem/Mas</li><li>50m L Fem/Mas</li><li class="divider">Medalhas</li><li>4×200m L Fem/Mas</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">3 Abr 9h</div>
+            <ul><li>800m L Fem · 400m L Mas</li><li>200m B Fem</li><li class="divider">Medalhas</li><li>200m C Mas · 200m E Fem</li><li>50m M Mas/Fem</li><li>4×100m E Misto</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">3 Abr 16h</div>
+            <ul><li>200m L Mas · 100m L Fem</li><li>100m B Mas</li><li class="divider">Medalhas</li><li>200m M Fem · 100m M Mas</li><li>50m C Fem/Mas</li><li>4×100m E Fem · 4×100m L Mas</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">4 Abr 9h</div>
+            <ul><li>1500m L Mas · 400m L Fem</li><li>200m B Mas</li><li class="divider">Medalhas</li><li>200m C Fem · 200m E Mas</li><li>4×100m L Misto</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">4 Abr 16h</div>
+            <ul><li>200m L Fem · 100m L Mas</li><li>100m B Fem</li><li class="divider">Medalhas</li><li>200m M Mas · 100m M Fem</li><li>4×100m E Mas · 4×100m L Fem</li></ul>
+          </div>
+        </div>
+
+        <div class="detail-row" style="margin-top:14px;">
+          <div class="detail-label">Prémios</div>
+          <div class="detail-value">Top 3 por prova, grupo de idade e sexo. Top 3 no somatório WA de 5 provas, por grupo de idade e sexo.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3K – OPEN DE PORTUGAL / ASTRALPOOL -->
+    <div class="comp-card" id="sec3k">
+      <div class="comp-card-header">
+        <div class="comp-letter">K</div>
+        <div class="comp-card-title">CN JUN, Sub21 e ABS — Open de Portugal / Astralpool</div>
+        <div class="comp-card-date">8-11 abr 2027</div>
+      </div>
+      <div class="comp-card-body">
+        <div class="detail-row">
+          <div class="detail-label">Participação</div>
+          <div class="detail-value">Nadadores nacionais ou estrangeiros (apenas no Open) com TAC entre <strong>1 jan 2026 – 30 mar 2027</strong>. Júnior e Sénior: máximo de <strong>7 provas individuais</strong> nas 4 jornadas. Juvenis: máximo de 5 provas (com TAC de Juniores 1.º ano).</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Inscrições</div>
+          <div class="detail-value">Até <strong>30 mar 2027</strong> para inscricoes@fpnatacao.pt.</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Sistema de Provas</div>
+          <div class="detail-value">
+            <strong>Individuais:</strong> Eliminatórias + Final A (10 melhores absolutos) + Final B (10 seguintes Seniores/Juvenis) + Final C (10 seguintes Juniores).<br>
+            <strong>800m/1500m L:</strong> série rápida à tarde.<br>
+            <strong>Estafetas Juniores:</strong> manhã (séries). <strong>Estafetas Absolutas:</strong> tarde (séries).<br>
+            Finais: até 2 nadadores estrangeiros na Final A e 2 na Final B.
+          </div>
+        </div>
+
+        <div class="sessions-grid four" style="margin-top:10px;">
+          <div class="session-block">
+            <div class="session-block-header">8 Abr (Elm/Final)</div>
+            <ul><li>1500m L Fem · 400m L Mas</li><li>100m B/L Fem/Mas</li><li>200m E Fem · 400m E Mas</li><li>4×200m L Fem/Mas</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">9 Abr (Elm/Final)</div>
+            <ul><li>1500m L Mas · 400m L Fem</li><li>50m M Fem/Mas</li><li>100m C Fem/Mas</li><li>200m E Mas · 400m E Fem</li><li>4×100m L Mas/Fem</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">10 Abr (Elm/Final)</div>
+            <ul><li>200m L Mas/Fem · 200m C Mas/Fem</li><li>100m M Mas/Fem · 50m B Mas/Fem</li><li>4×100m E Mas/Fem</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">11 Abr (Elm/Final)</div>
+            <ul><li>800m L Mas · 50m L Fem/Mas</li><li>200m M Fem/Mas · 50m C Fem/Mas</li><li>200m B Fem/Mas · 800m L Fem</li><li>4×100m E Misto</li></ul>
+          </div>
+        </div>
+
+        <div class="detail-row" style="margin-top:14px;">
+          <div class="detail-label">Classificações</div>
+          <div class="detail-value">Separadas por escalão: Juniores, Seniores Sub21, Absolutos e Open. Prémios: Top 3 Juniores, Seniores Sub21 e Absolutos; 1.º Open.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3L – CN INFANTIS -->
+    <div class="comp-card" id="sec3l">
+      <div class="comp-card-header">
+        <div class="comp-letter">L</div>
+        <div class="comp-card-title">Campeonato Nacional de Infantis</div>
+        <div class="comp-card-date">23-25 jul 2027</div>
+      </div>
+      <div class="comp-card-body">
+        <div class="detail-row">
+          <div class="detail-label">Participação</div>
+          <div class="detail-value">Infantis A e B (M e F) com TAC entre <strong>1 out 2026 – 13 jul 2027</strong>. Até <strong>5 provas individuais + estafetas</strong>. Nadadores não portugueses: só como extracompetição.</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Inscrições</div>
+          <div class="detail-value">Até <strong>13 jul 2027</strong> para inscricoes@fpnatacao.pt.</div>
+        </div>
+
+        <div class="sessions-grid" style="grid-template-columns: repeat(5,1fr); margin-top:10px;">
+          <div class="session-block">
+            <div class="session-block-header">23 Jul 16h</div>
+            <ul><li>400m E Fem/Mas</li><li>100m C Fem/Mas</li><li>50m L Fem/Mas</li><li class="divider">Medalhas</li><li>4×200m L Fem/Mas</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">24 Jul 9h</div>
+            <ul><li>800m L Fem · 400m L Mas</li><li>200m B Fem</li><li class="divider">Medalhas</li><li>200m C Mas · 200m E Fem</li><li>4×100m E Misto</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">24 Jul 16h</div>
+            <ul><li>200m L Mas · 100m L Fem</li><li>100m B Mas</li><li class="divider">Medalhas</li><li>200m M Fem · 100m M Mas</li><li>4×100m E Fem · 4×100m L Mas</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">25 Jul 9h</div>
+            <ul><li>1500m L Mas · 400m L Fem</li><li>200m B Mas</li><li class="divider">Medalhas</li><li>200m C Fem · 200m E Mas</li><li>4×100m L Misto</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">25 Jul 16h</div>
+            <ul><li>200m L Fem · 100m L Mas</li><li>100m B Fem</li><li class="divider">Medalhas</li><li>200m M Mas · 100m M Fem</li><li>4×100m E Mas · 4×100m L Fem</li></ul>
+          </div>
+        </div>
+
+        <div class="detail-row" style="margin-top:14px;">
+          <div class="detail-label">Prémios</div>
+          <div class="detail-value">Top 3 por prova, grupo de idade e sexo. Top 3 no somatório WA de 5 provas.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3M – CN JUVENIS, JUNIORES E SENIORES -->
+    <div class="comp-card" id="sec3m">
+      <div class="comp-card-header">
+        <div class="comp-letter">M</div>
+        <div class="comp-card-title">CN Juvenis, Juniores e Seniores (Piscina Longa)</div>
+        <div class="comp-card-date">29 jul – 1 ago 2027</div>
+      </div>
+      <div class="comp-card-body">
+        <div class="detail-row">
+          <div class="detail-label">Participação</div>
+          <div class="detail-value">Juvenis, Juniores e Seniores (M e F) com TAC entre <strong>1 jan 2026 – 20 jul 2027</strong>. Nadadores não portugueses: apenas extracompetição nas eliminatórias.</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Inscrições</div>
+          <div class="detail-value">Até <strong>20 jul 2027</strong> para inscricoes@fpnatacao.pt.</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Limite de Inscrição</div>
+          <div class="detail-value">Juvenil: até <strong>5 provas individuais</strong> nas 4 jornadas. Júnior e Sénior: até <strong>7 provas individuais</strong> nas 4 jornadas.</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Sistema de Provas</div>
+          <div class="detail-value">
+            <strong>Individuais:</strong> Eliminatórias + Final por categoria (Juvenil / Júnior / Sénior — 10 melhores por categoria). Exceção: 400m/800m/1500m L e 400m E em séries (série rápida à tarde).<br>
+            <strong>Estafetas:</strong> Juvenis de manhã (séries); Juniores e Seniores à tarde (séries).<br>
+            <strong>800m/1500m L:</strong> série rápida à tarde, independentemente do escalão.
+          </div>
+        </div>
+
+        <div class="sessions-grid four" style="margin-top:10px;">
+          <div class="session-block">
+            <div class="session-block-header">29 Jul (Elm/Final)</div>
+            <ul><li>1500m L Fem · 400m L Mas</li><li>100m B/L Fem/Mas</li><li>200m E Fem · 400m E Mas</li><li>4×200m L Fem/Mas</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">30 Jul (Elm/Final)</div>
+            <ul><li>1500m L Mas · 400m L Fem</li><li>50m M Fem/Mas · 100m C Mas/Fem</li><li>200m E Mas · 400m E Fem</li><li>4×100m L Mas/Fem</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">31 Jul (Elm/Final)</div>
+            <ul><li>200m L Mas/Fem · 200m C Mas/Fem</li><li>100m M Mas/Fem · 50m B Mas/Fem</li><li>4×100m E Mas/Fem</li></ul>
+          </div>
+          <div class="session-block">
+            <div class="session-block-header">1 Ago (Elm/Final)</div>
+            <ul><li>800m L Mas · 50m L Fem/Mas</li><li>200m M Fem/Mas · 50m C Fem/Mas</li><li>200m B Fem/Mas · 800m L Fem</li><li>4×100m E Misto</li></ul>
+          </div>
+        </div>
+
+        <div class="detail-row" style="margin-top:14px;">
+          <div class="detail-label">Prémios</div>
+          <div class="detail-value">Top 3 por categoria (Juvenil, Júnior, Sénior) em cada prova.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     SECÇÃO 4 – ANEXOS (TAC)
+     ════════════════════════════════ -->
+<div class="section" id="sec4">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <h2>Anexos — Tempos de Admissão aos Campeonatos (TAC)</h2>
+  </div>
+  <div class="section-body">
+    <p>Apresentam-se em seguida os tempos mínimos de qualificação para as várias competições nacionais, separados por <strong>Piscina Longa (50 m)</strong> e <strong>Piscina Curta (25 m)</strong>. Não são admitidas conversões de tempos entre tipologias de piscina para acesso aos Campeonatos.</p>
+
+    <div class="sub-header" style="margin:20px 0 10px;">
+      <span class="sub-badge">PL</span>
+      <span class="sub-title">Piscina Longa — Masculinos</span>
+    </div>
+    <div class="table-wrap">
+      <table class="tac-table">
+        <thead>
+          <tr class="group-header">
+            <th rowspan="2">Prova</th>
+            <th colspan="4">CN JUN/SEN</th>
+            <th colspan="2">CN JUV - Jul</th>
+            <th colspan="2">CN JUV - Mar/Abr</th>
+            <th colspan="2">CN INF - Jul</th>
+            <th colspan="2">Torneios Zonais</th>
+          </tr>
+          <tr>
+            <th>Sénior +2%</th><th>Sub21 +3%</th><th>Júnior +4%</th><th>1.ºJúnior +7%</th>
+            <th>Juv A REF</th><th>Juv B REF</th>
+            <th>Juv A R.J.-1-2%</th><th>Juv B R.J.-1-2%</th>
+            <th>Inf A R.I.-2%</th><th>Inf B R.I.-2%</th>
+            <th>Juv A (Zon)</th><th>Juv B (Zon)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="row-label">50 L</td><td>24.51</td><td>24.75</td><td>24.99</td><td>25.71</td><td>26.40</td><td>27.59</td><td>26.92</td><td>28.14</td><td>29.93</td><td>31.86</td><td>27.19</td><td>28.42</td></tr>
+          <tr><td class="row-label">100 L</td><td>53.49</td><td>54.02</td><td>54.54</td><td>56.12</td><td>57.45</td><td>1:00.04</td><td>58.60</td><td>1:01.24</td><td>1:05.15</td><td>1:09.35</td><td>59.19</td><td>1:01.86</td></tr>
+          <tr><td class="row-label">200 L</td><td>1:57.74</td><td>1:58.90</td><td>2:00.05</td><td>2:03.52</td><td>2:06.62</td><td>2:12.33</td><td>2:09.16</td><td>2:14.97</td><td>2:23.57</td><td>2:32.84</td><td>2:10.45</td><td>2:16.32</td></tr>
+          <tr><td class="row-label">400 L</td><td>4:09.11</td><td>4:11.55</td><td>4:13.99</td><td>4:21.32</td><td>4:27.74</td><td>4:39.81</td><td>4:33.10</td><td>4:45.40</td><td>5:03.59</td><td>5:23.18</td><td>4:35.83</td><td>4:48.26</td></tr>
+          <tr><td class="row-label">800 L</td><td>8:40.90</td><td>8:46.01</td><td>8:51.11</td><td>9:06.43</td><td>9:17.32</td><td>9:42.43</td><td>9:28.47</td><td>9:54.08</td><td>10:31.94</td><td>11:12.71</td><td>9:34.16</td><td>10:00.02</td></tr>
+          <tr><td class="row-label">1500 L</td><td>16:36.17</td><td>16:45.93</td><td>16:55.70</td><td>17:25.00</td><td>17:47.76</td><td>18:35.86</td><td>18:09.12</td><td>18:58.18</td><td>20:10.71</td><td>21:28.82</td><td>18:20.01</td><td>19:09.56</td></tr>
+          <tr><td class="row-label">50 C</td><td>28.28</td><td>28.56</td><td>28.83</td><td>29.67</td><td>30.47</td><td>31.85</td><td>30.93</td><td>32.32</td><td>34.38</td><td>36.60</td><td>31.24</td><td>32.65</td></tr>
+          <tr><td class="row-label">100 C</td><td>1:00.69</td><td>1:01.28</td><td>1:01.88</td><td>1:03.66</td><td>1:05.47</td><td>1:08.42</td><td>1:06.45</td><td>1:09.44</td><td>1:13.87</td><td>1:18.64</td><td>1:07.12</td><td>1:10.14</td></tr>
+          <tr><td class="row-label">200 C</td><td>2:14.46</td><td>2:15.78</td><td>2:17.10</td><td>2:21.05</td><td>2:25.17</td><td>2:31.71</td><td>2:27.35</td><td>2:33.99</td><td>2:43.80</td><td>2:54.37</td><td>2:28.82</td><td>2:35.53</td></tr>
+          <tr><td class="row-label">50 B</td><td>31.14</td><td>31.44</td><td>31.75</td><td>32.66</td><td>33.59</td><td>35.10</td><td>34.09</td><td>35.63</td><td>37.90</td><td>40.35</td><td>34.44</td><td>35.99</td></tr>
+          <tr><td class="row-label">100 B</td><td>1:08.75</td><td>1:09.43</td><td>1:10.10</td><td>1:12.12</td><td>1:14.10</td><td>1:17.44</td><td>1:15.21</td><td>1:18.60</td><td>1:23.61</td><td>1:29.00</td><td>1:15.96</td><td>1:19.38</td></tr>
+          <tr><td class="row-label">200 B</td><td>2:30.83</td><td>2:32.31</td><td>2:33.79</td><td>2:38.23</td><td>2:41.98</td><td>2:49.28</td><td>2:44.41</td><td>2:51.81</td><td>3:02.76</td><td>3:14.56</td><td>2:46.05</td><td>2:53.53</td></tr>
+          <tr><td class="row-label">50 M</td><td>26.15</td><td>26.40</td><td>26.66</td><td>27.43</td><td>27.98</td><td>29.24</td><td>28.40</td><td>29.68</td><td>31.57</td><td>33.61</td><td>28.68</td><td>29.98</td></tr>
+          <tr><td class="row-label">100 M</td><td>57.50</td><td>58.07</td><td>58.63</td><td>1:00.32</td><td>1:02.33</td><td>1:05.14</td><td>1:03.27</td><td>1:06.12</td><td>1:10.33</td><td>1:14.87</td><td>1:03.90</td><td>1:06.78</td></tr>
+          <tr><td class="row-label">200 M</td><td>2:11.94</td><td>2:13.24</td><td>2:14.53</td><td>2:18.41</td><td>2:21.46</td><td>2:27.84</td><td>2:23.59</td><td>2:30.05</td><td>2:39.62</td><td>2:49.91</td><td>2:25.02</td><td>2:31.55</td></tr>
+          <tr><td class="row-label">200 E</td><td>2:15.22</td><td>2:16.54</td><td>2:17.87</td><td>2:21.85</td><td>2:25.20</td><td>2:31.74</td><td>2:27.38</td><td>2:34.02</td><td>2:43.84</td><td>2:54.41</td><td>2:28.86</td><td>2:35.56</td></tr>
+          <tr><td class="row-label">400 E</td><td>4:47.15</td><td>4:49.96</td><td>4:52.78</td><td>5:01.22</td><td>5:10.48</td><td>5:24.46</td><td>5:15.14</td><td>5:29.33</td><td>5:50.32</td><td>6:12.92</td><td>5:18.29</td><td>5:32.62</td></tr>
+          <tr><td class="row-label">4×100 L</td><td>3:38.32</td><td>3:40.46</td><td>3:42.60</td><td>3:49.02</td><td>3:56.73</td><td>4:07.39</td><td>4:01.46</td><td>4:12.34</td><td>4:28.42</td><td>4:45.74</td><td>4:03.88</td><td>4:14.86</td></tr>
+          <tr><td class="row-label">4×200 L</td><td>8:19.78</td><td>8:24.67</td><td>8:29.57</td><td>8:44.27</td><td>8:41.70</td><td>9:05.20</td><td>8:52.13</td><td>9:16.10</td><td>9:51.54</td><td>10:29.71</td><td>8:57.45</td><td>9:21.66</td></tr>
+          <tr><td class="row-label">4×100 E</td><td>4:03.85</td><td>4:06.24</td><td>4:08.63</td><td>4:15.80</td><td>4:27.15</td><td>4:39.18</td><td>4:31.45</td><td>4:43.68</td><td>5:01.75</td><td>5:21.22</td><td>4:34.16</td><td>4:46.51</td></tr>
+          <tr><td class="row-label">4×50 E</td><td>1:51.82</td><td>1:52.91</td><td>1:54.01</td><td>1:57.30</td><td>2:12.24</td><td>2:18.19</td><td>2:14.37</td><td>2:20.42</td><td>2:29.37</td><td>2:39.00</td><td>2:15.71</td><td>2:21.82</td></tr>
+          <tr><td class="row-label">4×50 L</td><td>1:40.15</td><td>1:41.13</td><td>1:42.11</td><td>1:45.06</td><td>1:48.77</td><td>1:53.67</td><td>1:50.94</td><td>1:55.94</td><td>2:03.33</td><td>2:11.28</td><td>1:52.05</td><td>1:57.10</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-header" style="margin:20px 0 10px;">
+      <span class="sub-badge">PL</span>
+      <span class="sub-title">Piscina Longa — Femininos</span>
+    </div>
+    <div class="table-wrap">
+      <table class="tac-table">
+        <thead>
+          <tr class="group-header">
+            <th rowspan="2">Prova</th>
+            <th colspan="4">CN JUN/SEN</th>
+            <th colspan="2">CN JUV - Jul</th>
+            <th colspan="2">CN JUV - Mar/Abr</th>
+            <th colspan="2">CN INF - Jul</th>
+            <th colspan="2">Torneios Zonais</th>
+          </tr>
+          <tr>
+            <th>Sénior +2%</th><th>Sub21 +3%</th><th>Júnior +4%</th><th>1.ºJúnior +7%</th>
+            <th>Juv A REF</th><th>Juv B REF</th>
+            <th>Juv A R.J.-1-2%</th><th>Juv B R.J.-1-2%</th>
+            <th>Inf A R.I.-2%</th><th>Inf B R.I.-2%</th>
+            <th>Juv A (Zon)</th><th>Juv B (Zon)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="row-label">50 L</td><td>28.20</td><td>28.47</td><td>28.75</td><td>29.30</td><td>29.79</td><td>30.88</td><td>30.39</td><td>31.49</td><td>32.45</td><td>33.79</td><td>30.69</td><td>31.81</td></tr>
+          <tr><td class="row-label">100 L</td><td>1:00.69</td><td>1:01.28</td><td>1:01.88</td><td>1:03.07</td><td>1:04.31</td><td>1:06.65</td><td>1:05.60</td><td>1:07.99</td><td>1:10.04</td><td>1:12.94</td><td>1:06.26</td><td>1:08.66</td></tr>
+          <tr><td class="row-label">200 L</td><td>2:11.30</td><td>2:12.59</td><td>2:13.87</td><td>2:16.45</td><td>2:18.25</td><td>2:23.28</td><td>2:21.02</td><td>2:26.14</td><td>2:30.57</td><td>2:36.79</td><td>2:22.43</td><td>2:27.60</td></tr>
+          <tr><td class="row-label">400 L</td><td>4:32.33</td><td>4:35.00</td><td>4:37.67</td><td>4:43.00</td><td>4:50.07</td><td>5:00.62</td><td>4:55.87</td><td>5:06.63</td><td>5:15.92</td><td>5:28.98</td><td>4:58.83</td><td>5:09.70</td></tr>
+          <tr><td class="row-label">800 L</td><td>9:20.24</td><td>9:25.73</td><td>9:31.23</td><td>9:42.21</td><td>9:46.93</td><td>10:08.27</td><td>9:58.67</td><td>10:20.44</td><td>10:39.23</td><td>11:05.65</td><td>10:04.66</td><td>10:26.64</td></tr>
+          <tr><td class="row-label">1500 L</td><td>18:01.16</td><td>18:11.76</td><td>18:22.36</td><td>18:43.56</td><td>19:08.49</td><td>19:50.26</td><td>19:31.46</td><td>20:14.06</td><td>20:50.83</td><td>21:42.52</td><td>19:43.18</td><td>20:26.20</td></tr>
+          <tr><td class="row-label">50 C</td><td>32.19</td><td>32.50</td><td>32.82</td><td>33.45</td><td>34.39</td><td>35.64</td><td>34.91</td><td>36.18</td><td>37.28</td><td>38.82</td><td>35.26</td><td>36.54</td></tr>
+          <tr><td class="row-label">100 C</td><td>1:08.85</td><td>1:09.52</td><td>1:10.20</td><td>1:11.55</td><td>1:13.28</td><td>1:15.94</td><td>1:14.38</td><td>1:17.08</td><td>1:19.42</td><td>1:22.70</td><td>1:15.12</td><td>1:17.85</td></tr>
+          <tr><td class="row-label">200 C</td><td>2:29.50</td><td>2:30.96</td><td>2:32.43</td><td>2:35.36</td><td>2:38.14</td><td>2:43.89</td><td>2:40.51</td><td>2:46.34</td><td>2:51.38</td><td>2:58.46</td><td>2:42.11</td><td>2:48.01</td></tr>
+          <tr><td class="row-label">50 B</td><td>35.56</td><td>35.91</td><td>36.26</td><td>36.96</td><td>37.58</td><td>38.95</td><td>38.14</td><td>39.53</td><td>40.73</td><td>42.41</td><td>38.52</td><td>39.93</td></tr>
+          <tr><td class="row-label">100 B</td><td>1:17.48</td><td>1:18.24</td><td>1:19.00</td><td>1:20.52</td><td>1:22.67</td><td>1:25.68</td><td>1:23.91</td><td>1:26.97</td><td>1:29.60</td><td>1:33.30</td><td>1:24.75</td><td>1:27.84</td></tr>
+          <tr><td class="row-label">200 B</td><td>2:48.13</td><td>2:49.78</td><td>2:51.43</td><td>2:54.73</td><td>2:59.06</td><td>3:05.57</td><td>3:01.75</td><td>3:08.36</td><td>3:14.06</td><td>3:22.08</td><td>3:03.57</td><td>3:10.24</td></tr>
+          <tr><td class="row-label">50 M</td><td>29.80</td><td>30.09</td><td>30.38</td><td>30.97</td><td>31.79</td><td>32.95</td><td>32.27</td><td>33.44</td><td>34.46</td><td>35.88</td><td>32.59</td><td>33.78</td></tr>
+          <tr><td class="row-label">100 M</td><td>1:06.96</td><td>1:07.62</td><td>1:08.27</td><td>1:09.58</td><td>1:10.99</td><td>1:13.57</td><td>1:12.06</td><td>1:14.68</td><td>1:16.94</td><td>1:20.12</td><td>1:12.78</td><td>1:15.42</td></tr>
+          <tr><td class="row-label">200 M</td><td>2:29.49</td><td>2:30.95</td><td>2:32.42</td><td>2:35.35</td><td>2:38.49</td><td>2:44.26</td><td>2:40.87</td><td>2:46.72</td><td>2:51.77</td><td>2:58.87</td><td>2:42.48</td><td>2:48.39</td></tr>
+          <tr><td class="row-label">200 E</td><td>2:29.14</td><td>2:30.60</td><td>2:32.06</td><td>2:34.99</td><td>2:40.08</td><td>2:45.90</td><td>2:42.48</td><td>2:48.38</td><td>2:53.49</td><td>3:00.65</td><td>2:44.10</td><td>2:50.07</td></tr>
+          <tr><td class="row-label">400 E</td><td>5:17.62</td><td>5:20.74</td><td>5:23.85</td><td>5:30.08</td><td>5:34.68</td><td>5:46.85</td><td>5:39.70</td><td>5:52.05</td><td>6:02.71</td><td>6:17.70</td><td>5:43.09</td><td>5:55.57</td></tr>
+          <tr><td class="row-label">4×100 L</td><td>4:11.26</td><td>4:13.73</td><td>4:16.19</td><td>4:21.12</td><td>4:24.98</td><td>4:34.62</td><td>4:30.28</td><td>4:40.11</td><td>4:48.60</td><td>5:00.52</td><td>4:32.99</td><td>4:42.91</td></tr>
+          <tr><td class="row-label">4×200 L</td><td>9:17.30</td><td>9:22.77</td><td>9:28.23</td><td>9:39.16</td><td>9:29.61</td><td>9:50.32</td><td>9:41.00</td><td>10:02.13</td><td>10:20.36</td><td>10:46.00</td><td>9:46.81</td><td>10:08.15</td></tr>
+          <tr><td class="row-label">4×100 E</td><td>4:37.89</td><td>4:40.62</td><td>4:43.34</td><td>4:48.79</td><td>5:00.01</td><td>5:10.92</td><td>5:04.84</td><td>5:15.93</td><td>5:25.49</td><td>5:38.95</td><td>5:07.89</td><td>5:19.09</td></tr>
+          <tr><td class="row-label">4×50 E</td><td>2:07.42</td><td>2:08.67</td><td>2:09.92</td><td>2:12.42</td><td>2:28.50</td><td>2:33.90</td><td>2:30.89</td><td>2:36.38</td><td>2:41.12</td><td>2:47.78</td><td>2:32.40</td><td>2:37.94</td></tr>
+          <tr><td class="row-label">4×50 L</td><td>1:55.19</td><td>1:56.32</td><td>1:57.45</td><td>1:59.71</td><td>2:02.76</td><td>2:07.22</td><td>2:05.21</td><td>2:09.77</td><td>2:13.70</td><td>2:19.22</td><td>2:06.47</td><td>2:11.07</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-header" style="margin:20px 0 10px;">
+      <span class="sub-badge">PL</span>
+      <span class="sub-title">Piscina Longa — Misto (Estafetas)</span>
+    </div>
+    <div class="table-wrap">
+      <table class="tac-table">
+        <thead>
+          <tr>
+            <th>Prova</th>
+            <th>Sénior +2%</th><th>Sub21 +3%</th><th>Júnior +4%</th><th>1.ºJúnior +7%</th>
+            <th>Juv A</th><th>Juv B</th><th>Juv A (Mar)</th><th>Juv B (Mar)</th>
+            <th>Inf A</th><th>Inf B</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="row-label">4×100 L M</td><td>3:54.79</td><td>3:57.09</td><td>3:59.39</td><td>4:06.30</td><td>4:10.86</td><td>4:21.00</td><td>4:15.87</td><td>4:26.22</td><td>4:38.51</td><td>4:53.13</td></tr>
+          <tr><td class="row-label">4×100 E M</td><td>4:20.87</td><td>4:23.43</td><td>4:25.99</td><td>4:33.66</td><td>4:43.58</td><td>4:55.05</td><td>4:48.14</td><td>4:59.80</td><td>5:13.62</td><td>5:30.08</td></tr>
+          <tr><td class="row-label">4×50 L M</td><td>1:47.67</td><td>1:48.73</td><td>1:49.78</td><td>1:52.95</td><td>1:55.76</td><td>2:00.44</td><td>1:58.08</td><td>2:02.85</td><td>2:08.51</td><td>2:15.25</td></tr>
+          <tr><td class="row-label">4×50 E M</td><td>1:59.62</td><td>2:00.79</td><td>2:01.97</td><td>2:05.49</td><td>2:20.37</td><td>2:26.05</td><td>2:22.63</td><td>2:28.40</td><td>2:35.24</td><td>2:43.39</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note" style="margin-top:16px;">
+      <div class="note-label">Legenda das Colunas</div>
+      <strong>REF</strong> = Tempo de referência base · <strong>R.J.</strong> = Recorde de Juniores · <strong>R.I.</strong> = Recorde de Infantis · <strong>+2%/+3%/+4%/+7%</strong> = Percentagem acima do tempo de referência sénior · <strong>-1-2%</strong> = Abaixo do recorde de referência · <strong>(Zon)</strong> = Torneios Zonais.
+    </div>
+    <div class="note">
+      <div class="note-label">Piscina Curta</div>
+      Os tempos para Piscina Curta (25m) seguem a mesma estrutura acima, com conversão dos valores de referência para essa tipologia de piscina. Não são permitidas conversões entre piscina curta e piscina longa para efeitos de acesso aos campeonatos.
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <strong>Regulamento das Competições Nacionais — Natação Pura · Federação Portuguesa de Natação</strong><br>
+  Época 2026–2027 · Ciclo 2025–2028 · Atualizado Abril 2026
+</div>
+
+</div><!-- /page-wrap -->
+</body>
+</html>
